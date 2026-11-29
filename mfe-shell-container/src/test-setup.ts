@@ -1,5 +1,6 @@
 import 'zone.js';
 import 'zone.js/testing';
+import { afterEach } from 'vitest';
 import { getTestBed } from '@angular/core/testing';
 import {
   BrowserDynamicTestingModule,
@@ -14,3 +15,7 @@ try {
 } catch {
   // Already initialized by another test suite or setup run
 }
+
+afterEach(() => {
+  getTestBed().resetTestingModule();
+});

@@ -1,0 +1,13 @@
+{
+  "issuer": "http://keycloak.k8s/auth/realms/dev",
+  "redirectUri": "/index.html",
+  "clientId": "polecatworks-portal-ui",
+  "responseType": "code",
+  "scope": "openid profile email offline_access",
+  "useSilentRefresh": true,
+  "showDebugInformation": true,
+  "timeoutFactor": 0.75,
+  "requireHttps": false,
+  "skipIssuerCheck": true,
+  "strictDiscoveryDocumentValidation": false
+}

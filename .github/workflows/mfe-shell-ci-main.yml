@@ -44,7 +44,7 @@ jobs:
       - name: Determine Shell Content SHA
         id: shell-content
         run: |
-          SHELL_SHA=$(git log -1 --format=%H -- mfe-shell-container/ .github/workflows/mfe-shell-ci-main.yml)
+          SHELL_SHA=$(git log -1 --format=%H -- mfe-shell-container/)
           echo "SHELL_SHA=$SHELL_SHA" >> $GITHUB_OUTPUT
 
       - name: Determine Image Name
@@ -99,7 +99,7 @@ jobs:
       - name: Determine Shell Content SHA
         id: shell-content
         run: |
-          SHELL_SHA=$(git log -1 --format=%H -- mfe-shell-container/ .github/workflows/mfe-shell-ci-main.yml)
+          SHELL_SHA=$(git log -1 --format=%H -- mfe-shell-container/)
           echo "Determined shell content SHA: $SHELL_SHA"
           echo "SHELL_SHA=$SHELL_SHA" >> $GITHUB_ENV
 
@@ -226,7 +226,7 @@ jobs:
       - name: Determine Shell Content SHA
         id: shell-content
         run: |
-          SHELL_SHA=$(git log -1 --format=%H -- mfe-shell-container/ .github/workflows/mfe-shell-ci-main.yml)
+          SHELL_SHA=$(git log -1 --format=%H -- mfe-shell-container/)
           echo "SHELL_SHA=$SHELL_SHA" >> $GITHUB_ENV
 
       - name: Download digests

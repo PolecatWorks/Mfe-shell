@@ -155,12 +155,45 @@ describe('parseOidcClaims', () => {
       name: 'Alice Smith',
       email: 'alice@example.com',
       roles: ['admin', 'user'],
+      groups: [],
       clientRoles: {
         'mfe-shell': ['portal-viewer'],
         'data-engine': ['analyst'],
       },
       claims: rawClaims,
       accessToken: 'jwt-token-xyz',
+    });
+  });
+
+  it('extracts resource_access client roles and groups from the access token JWT payload', () => {
+    const header = btoa(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+    const payload = btoa(
+      JSON.stringify({
+        sub: 'user-456',
+        groups: ['DataAgentAdmins'],
+        realm_access: { roles: ['offline_access'] },
+        resource_access: {
+          'angry-agent-api': { roles: ['agent:execute', 'agent:admin'] },
+          'graphrag-api': { roles: ['graph:read', 'graph:write'] },
+        },
+      })
+    );
+    const fakeJwt = `${header}.${payload}.signature`;
+
+    const idClaims = {
+      sub: 'user-456',
+      preferred_username: 'bob',
+      name: 'Bob Admin',
+      email: 'bob@example.com',
+    };
+
+    const ctx = parseOidcClaims(idClaims, fakeJwt);
+    expect(ctx.userId).toBe('user-456');
+    expect(ctx.username).toBe('bob');
+    expect(ctx.groups).toEqual(['DataAgentAdmins']);
+    expect(ctx.clientRoles).toEqual({
+      'angry-agent-api': ['agent:execute', 'agent:admin'],
+      'graphrag-api': ['graph:read', 'graph:write'],
     });
   });
 
@@ -172,6 +205,7 @@ describe('parseOidcClaims', () => {
       name: 'User',
       email: undefined,
       roles: [],
+      groups: [],
       clientRoles: {},
       claims: {},
       accessToken: undefined,

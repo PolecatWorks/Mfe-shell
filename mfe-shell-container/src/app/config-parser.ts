@@ -127,26 +127,59 @@ function asStringArray(value: unknown): string[] | undefined {
   return value.filter((item): item is string => typeof item === 'string');
 }
 
+export function decodeJwtPayload(token?: string): Record<string, unknown> {
+  if (!token) {
+    return {};
+  }
+  const parts = token.split('.');
+  if (parts.length !== 3) {
+    return {};
+  }
+  try {
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+    const decoded = atob(padded);
+    const parsed: unknown = JSON.parse(decoded);
+    return isPlainObject(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
 export function parseOidcClaims(raw: unknown, accessToken?: string): UserContext {
-  const claims: Record<string, unknown> = isPlainObject(raw) ? raw : {};
+  const idClaims: Record<string, unknown> = isPlainObject(raw) ? raw : {};
+  const accessClaims = decodeJwtPayload(accessToken);
+  const mergedClaims: Record<string, unknown> = { ...idClaims, ...accessClaims };
 
-  const sub = asOptionalNonEmptyString(claims['sub']) ?? '';
-  const preferredUsername = asOptionalNonEmptyString(claims['preferred_username']);
-  const email = asOptionalNonEmptyString(claims['email']);
-  const name = asOptionalNonEmptyString(claims['name']);
+  const sub = asOptionalNonEmptyString(mergedClaims['sub']) ?? '';
+  const preferredUsername = asOptionalNonEmptyString(mergedClaims['preferred_username']);
+  const email = asOptionalNonEmptyString(mergedClaims['email']);
+  const name = asOptionalNonEmptyString(mergedClaims['name']);
 
-  const realmAccess = isPlainObject(claims['realm_access']) ? claims['realm_access'] : undefined;
+  const realmAccess = isPlainObject(accessClaims['realm_access'])
+    ? accessClaims['realm_access']
+    : isPlainObject(idClaims['realm_access'])
+      ? idClaims['realm_access']
+      : undefined;
   const realmRoles = realmAccess ? asStringArray(realmAccess['roles']) : undefined;
-  const directRoles = asStringArray(claims['roles']);
+  const directRoles = asStringArray(mergedClaims['roles']);
   const roles = realmRoles ?? directRoles ?? [];
 
+  const groups =
+    asStringArray(accessClaims['groups']) ?? asStringArray(idClaims['groups']) ?? [];
+
   const clientRoles: Record<string, string[]> = {};
-  if (isPlainObject(claims['resource_access'])) {
-    for (const [clientId, access] of Object.entries(claims['resource_access'])) {
-      if (isPlainObject(access)) {
-        const extracted = asStringArray(access['roles']);
-        if (extracted) {
-          clientRoles[clientId] = extracted;
+  const resourceSources = [idClaims['resource_access'], accessClaims['resource_access']];
+  for (const resourceAccess of resourceSources) {
+    if (isPlainObject(resourceAccess)) {
+      for (const [clientId, access] of Object.entries(resourceAccess)) {
+        if (isPlainObject(access)) {
+          const extracted = asStringArray(access['roles']);
+          if (extracted) {
+            clientRoles[clientId] = Array.from(
+              new Set([...(clientRoles[clientId] ?? []), ...extracted])
+            );
+          }
         }
       }
     }
@@ -158,8 +191,9 @@ export function parseOidcClaims(raw: unknown, accessToken?: string): UserContext
     name: name ?? preferredUsername ?? 'User',
     email,
     roles,
+    groups,
     clientRoles,
-    claims,
+    claims: mergedClaims,
     accessToken: asOptionalNonEmptyString(accessToken),
   };
 }
