@@ -1,7 +1,7 @@
 # Spec 03: Keycloak OIDC Authentication, Audience Scopes & Claims Distribution
 
 - **Status**: `draft`
-- **Derived From**: [keycloak-oidc-and-claims-distribution-prd.md](../prds/keycloak-oidc-and-claims-distribution-prd.md)
+- **Derived From**: [keycloak-oidc-and-claims-contract.md](../architecture/keycloak-oidc-and-claims-contract.md)
 - **Dependencies**: [01-shared-canvas-service-spec.md](./01-shared-canvas-service-spec.md), [02-mfe1-canvas-wrappers-and-shell-config-spec.md](./02-mfe1-canvas-wrappers-and-shell-config-spec.md)
 
 ---
@@ -9,8 +9,8 @@
 ## 1. Objective
 
 Formally specify and test the end-to-end OIDC authentication, token lifecycle, and claims distribution architecture in `Mfe-shell`:
-1. **Public Keycloak Client Integration (`shell-ui`)**: Execute Authorization Code Flow with PKCE using `angular-oauth2-oidc`.
-2. **Ecosystem Audience Scopes**: Guarantee tokens minted by Keycloak contain audiences for all backend microservices (`angry-agent-api`, `graphrag-api`, `data-engine-api`, `agent-as-data-api`) via `ecosystem-audiences` scope.
+1. **Public Keycloak Client Integration (`polecatworks-portal-ui`)**: Execute Authorization Code Flow with PKCE using `angular-oauth2-oidc`.
+2. **Independent Per-Backend Audience Scopes**: Guarantee tokens minted by Keycloak for `polecatworks-portal-ui` contain audiences for all 4 backend microservices via 4 independent `KeycloakClientScope`s (`angry-agent-api-scope`, `graphrag-api-scope`, `data-engine-api-scope`, `agent-as-data-api-scope`), so other clients can be scoped to any 1 or 2 backends independently.
 3. **Ecosystem Realm Groups Mapping**: Verify and surface roles granted via `DataAgentAdmins` and `DataAgentUsers` realm groups.
 4. **Reactive Token Lifecycle in `@polecatworks/mfe-shared`**: Silent token renewal and reactive propagation across mounted child MFEs via `SharedContextService`.
 5. **Zero Mock/Fake Auth Policy**: Enforce authenticated user sessions across all portal views with zero fallback mock identities.
@@ -27,7 +27,7 @@ sequenceDiagram
     participant Keycloak as Keycloak (auth.svc:8080)
     participant Shared as SharedContextService (@polecatworks/mfe-shared)
     participant Child as Child MFE (agent-ui / de-fe / aad-fe)
-    participant Backend as Backend API (Axum / FastAPI)
+    participant Backend as Backend API (Axum / Rust)
 
     User->>Shell: Access Portal Root (/)
     Shell->>Keycloak: Discover /.well-known/openid-configuration & check session
@@ -57,11 +57,14 @@ sequenceDiagram
 ## 3. Detailed Component Contracts
 
 ### 3.1 Keycloak Client & Scope Definitions (`fluxcd-dev/`)
-- **Client `shell-ui`** (`fluxcd-dev/keycloak-ui.yaml`):
+- **Client `polecatworks-portal-ui`** (`fluxcd-dev/keycloak-ui.yaml`):
   - `public: true`, `standardFlowEnabled: true`, `pkceCodeChallengeMethod: "S256"`
-  - `defaultClientScopes`: includes `ecosystem-audiences`, `profile`, `email`, `roles`
-- **ClientScope `ecosystem-audiences`**:
-  - Adds audience mappers for `angry-agent-api`, `graphrag-api`, `data-engine-api`, `agent-as-data-api`
+  - `defaultClientScopes`: includes `angry-agent-api-scope`, `graphrag-api-scope`, `data-engine-api-scope`, `agent-as-data-api-scope`, `profile`, `email`, `roles`
+- **Independent Per-API `KeycloakClientScope`s**:
+  - `angry-agent-api-scope` → audience `angry-agent-api`
+  - `graphrag-api-scope` → audience `graphrag-api`
+  - `data-engine-api-scope` → audience `data-engine-api`
+  - `agent-as-data-api-scope` → audience `agent-as-data-api`
 - **Realm Groups `data-agent-admins` & `data-agent-users`** (`fluxcd-dev/keycloak-service-capture.yaml`):
   - Map complete matrix of client roles across all 4 APIs.
 
@@ -74,7 +77,7 @@ export function getAuthConfig(issuer: string, clientId: string): AuthConfig {
     issuer,
     clientId,
     responseType: 'code',
-    scope: 'openid profile email ecosystem-audiences',
+    scope: 'openid profile email offline_access',
     showDebugInformation: false,
     sessionChecksEnabled: true,
     useSilentRefresh: true,

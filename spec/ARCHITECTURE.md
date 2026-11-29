@@ -34,17 +34,20 @@ graph TB
     end
     
     subgraph "Shared Resources"
-        MfeShared["📦 mfe-shared<br/>(Singleton Library)<br/>npm link"]
+        MfeShared["📦 @polecatworks/mfe-shared<br/>(SharedContextService, SharedCanvasService,<br/>SharedHttpService, SharedOtelService)"]
     end
     
-    subgraph "Micro Frontends"
-        MFE1["🔵 MFE1 Container<br/>(Angular 21 Remote)<br/>Port 3000"]
+    subgraph "Federated Micro Frontend Remotes"
+        MFE1["🔵 MFE1 Container<br/>(Widget Wrappers)"]
+        AngryUI["🟣 Angry-agent UI<br/>(Conversational + Shared Canvas)"]
+        DataEngUI["🟢 Data-Engine UI<br/>(Catalog, Visuals & Topology)"]
+        AadUI["🟠 Agent-as-Data UI<br/>(Registry, Knowledge & Workbench)"]
     end
     
     User -->|"HTTP Requests"| Shell
     Shell -->|"Consumes"| MfeShared
-    MFE1 -->|"Consumes"| MfeShared
-    Shell -->|"Federation Links<br/>(remoteEntry.json)"| MFE1
+    MFE1 & AngryUI & DataEngUI & AadUI -->|"Consumes"| MfeShared
+    Shell -->|"Federation Links<br/>(remoteEntry.json)"| MFE1 & AngryUI & DataEngUI & AadUI
     
     style Shell fill:#4A90E2
     style MFE1 fill:#6B5B95

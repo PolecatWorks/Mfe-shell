@@ -91,7 +91,7 @@ spec:
           {
             "issuer": "http://keycloak.k8s/auth/realms/dev",
             "redirectUri": "/index.html",
-            "clientId": "shell-ui",
+            "clientId": "polecatworks-portal-ui",
             "responseType": "code",
             "scope": "openid profile email offline_access",
             "useSilentRefresh": true,
