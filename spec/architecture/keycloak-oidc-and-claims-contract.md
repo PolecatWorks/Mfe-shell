@@ -1,11 +1,14 @@
-# MFE Shell Keycloak OIDC Authentication & Client Claims Distribution PRD
+# Architecture Contract: MFE Shell Keycloak OIDC Authentication & Client Claims Distribution
+
+> [!NOTE]
+> **Canonical Ecosystem Contract**: `PolecatWorks/Mfe-shell` is the canonical owner of the ecosystem OIDC/PKCE authentication and realm-group contract. Downstream repositories (`Angry-agent`, `Graphrag`, `data-engine`, `agent-as-data`) link here rather than duplicating this specification.
 
 ## Overview
-This PRD defines how **Mfe-shell (`mfe-shell-container` and `@polecatworks/mfe-shared`)** acts as the single authentication authority for the entire PolecatWorks ecosystem.
+This architecture contract defines how **Mfe-shell (`mfe-shell-container` and `@polecatworks/mfe-shared`)** acts as the single authentication authority for the entire PolecatWorks ecosystem.
 
 It specifies:
-1. **Public OIDC Client Integration**: Running Authorization Code flow with PKCE using `angular-oauth2-oidc` against Keycloak client `mfe-shell`.
-2. **Audience & Client Scope Negotiation**: Requesting backend client scopes (`angry-agent-api`, `graphrag-api`, `data-engine-api`, `agent-as-data-api`) so that minted user JWTs carry the required audience targets and client role blocks.
+1. **Public OIDC Client Integration**: Running Authorization Code flow with PKCE using `angular-oauth2-oidc` against Keycloak client `polecatworks-portal-ui`.
+2. **Independent Per-Backend Audience Scopes**: Each backend API owns an independent `KeycloakClientScope` (`angry-agent-api-scope`, `graphrag-api-scope`, `data-engine-api-scope`, `agent-as-data-api-scope`) mapping its `aud` claim. `polecatworks-portal-ui` attaches all 4 as `defaultClientScopes` so portal JWTs can access all 4 backends, while any standalone or restricted client can be granted only 1 or 2 scopes to strictly limit its JWT audiences.
 3. **Reactive Token Lifecycle in `@polecatworks/mfe-shared`**: Silent refresh of access tokens and broadcast via `SharedContextService` to all mounted federated microfrontends.
 4. **Zero Mock/Fake Fallback Policy**: Enforcing genuine OIDC login across development, staging, and production clusters.
 
@@ -45,19 +48,19 @@ sequenceDiagram
 
 ## Specification Details
 
-### 1. Keycloak Client Configuration (`KeycloakClient: mfe-shell`)
-- **Type**: Public client (`publicClient: true`)
+### 1. Keycloak Client Configuration (`KeycloakClient: polecatworks-portal-ui`)
+- **Type**: Public client (`public: true`)
 - **Protocol**: OpenID Connect (OIDC)
 - **Grant Types**: Authorization Code with PKCE (`standardFlowEnabled: true`, `pkceCodeChallengeMethod: "S256"`)
 - **Redirect URIs**:
   - `https://ai.dev.polecatworks.com/*`
   - `http://localhost:4200/*`
-- **Client Scopes**:
-  - `openid`, `profile`, `email`
-  - `angry-agent-api-scope`
-  - `data-engine-api-scope`
-  - `graphrag-api-scope`
-  - `agent-as-data-api-scope`
+- **Default Client Scopes** *(independent per-API scopes; attach any subset to other clients for least-privilege access)*:
+  - `openid`, `profile`, `email`, `roles`, `web-origins`, `role_list`
+  - `angry-agent-api-scope` → adds `aud: angry-agent-api`
+  - `data-engine-api-scope` → adds `aud: data-engine-api`
+  - `graphrag-api-scope` → adds `aud: graphrag-api`
+  - `agent-as-data-api-scope` → adds `aud: agent-as-data-api`
 
 ### 2. `@polecatworks/mfe-shared` Integration Contract
 `SharedContextService` provides reactive observables and synchronous accessors:
