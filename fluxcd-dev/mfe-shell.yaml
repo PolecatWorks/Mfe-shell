@@ -52,8 +52,14 @@ spec:
             }
             error_page  404              /index.html;
 
-            # 3. General Static Files
-            location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|json)$ {
+            # 3. Runtime Config JSON (never cache)
+            location ^~ /assets/contents/ {
+                add_header Cache-Control "no-store, no-cache, must-revalidate";
+                add_header 'Access-Control-Allow-Origin' $cors_origin always;
+            }
+
+            # 4. General Static Files
+            location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg)$ {
                 expires 1y;
                 add_header Cache-Control "public, no-transform";
                 add_header 'Access-Control-Allow-Origin' $cors_origin always;
@@ -96,7 +102,7 @@ spec:
             "scope": "openid profile email offline_access",
             "useSilentRefresh": true,
             "showDebugInformation": true,
-            "timeoutFactor": 0.01,
+            "timeoutFactor": 0.75,
             "requireHttps": false,
             "skipIssuerCheck": true,
             "strictDiscoveryDocumentValidation": false

@@ -79,4 +79,61 @@ describe('SharedContextService', () => {
       service.setContext(mockUser);
     });
   });
+
+  it('should clear context back to null via clearContext()', () => {
+    service.setContext({
+      username: 'alice',
+      roles: ['user'],
+      name: 'Alice',
+      accessToken: 'tok-1',
+    });
+    expect(service.getContext()).not.toBeNull();
+
+    service.clearContext();
+    expect(service.getContext()).toBeNull();
+    expect(service.getAccessToken()).toBeUndefined();
+  });
+
+  it('should support hasRole(clientId, role) and isDataAgentAdmin()', () => {
+    expect(service.isDataAgentAdmin()).toBe(false);
+
+    service.setContext({
+      userId: 'u-1',
+      username: 'regular',
+      name: 'Regular User',
+      roles: ['user'],
+      groups: ['/DataAgentUsers'],
+      clientRoles: {
+        'angry-agent-api': ['agent:execute'],
+        'graphrag-api': ['graph:read'],
+      },
+      accessToken: 'tok-regular',
+    });
+
+    expect(service.hasRole('angry-agent-api', 'agent:execute')).toBe(true);
+    expect(service.hasRole('angry-agent-api', 'agent:admin')).toBe(false);
+    expect(service.isDataAgentAdmin()).toBe(false);
+
+    service.setContext({
+      userId: 'u-2',
+      username: 'admin-group',
+      name: 'Admin Group User',
+      roles: [],
+      groups: ['DataAgentAdmins'],
+      clientRoles: {},
+      accessToken: 'tok-admin',
+    });
+    expect(service.isDataAgentAdmin()).toBe(true);
+
+    service.setContext({
+      userId: 'u-3',
+      username: 'admin-role',
+      name: 'Admin Client Role User',
+      roles: [],
+      groups: [],
+      clientRoles: { 'data-engine-api': ['dataset:admin'] },
+      accessToken: 'tok-admin-role',
+    });
+    expect(service.isDataAgentAdmin()).toBe(true);
+  });
 });

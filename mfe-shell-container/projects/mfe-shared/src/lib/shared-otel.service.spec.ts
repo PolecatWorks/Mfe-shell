@@ -1,21 +1,23 @@
 import { TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 import { SharedOtelService } from './shared-otel.service';
 import { SharedContextService } from './shared-context.service';
 
 describe('SharedOtelService', () => {
   let service: SharedOtelService;
-  let contextServiceSpy: jasmine.SpyObj<SharedContextService>;
+  let contextServiceMock: { getContext: ReturnType<typeof vi.fn> };
 
   beforeEach(() => {
-    const spy = jasmine.createSpyObj('SharedContextService', ['getContext']);
+    contextServiceMock = {
+      getContext: vi.fn(),
+    };
     TestBed.configureTestingModule({
       providers: [
         SharedOtelService,
-        { provide: SharedContextService, useValue: spy }
-      ]
+        { provide: SharedContextService, useValue: contextServiceMock },
+      ],
     });
     service = TestBed.inject(SharedOtelService);
-    contextServiceSpy = TestBed.inject(SharedContextService) as jasmine.SpyObj<SharedContextService>;
   });
 
   it('should be created', () => {
@@ -29,7 +31,11 @@ describe('SharedOtelService', () => {
 
   it('should initialize and log record', () => {
     service.initialize({ collectorUrl: 'http://localhost:4318/v1/logs', logLevel: 'info' });
-    contextServiceSpy.getContext.and.returnValue({ username: 'testuser', roles: ['admin'], name: 'Test' });
+    contextServiceMock.getContext.mockReturnValue({
+      username: 'testuser',
+      roles: ['admin'],
+      name: 'Test',
+    });
 
     // We mainly test it doesn't crash since OTel global state makes mocking LoggerProvider tricky
     expect(() => service.logRecord('error', 'Test error message')).not.toThrow();
