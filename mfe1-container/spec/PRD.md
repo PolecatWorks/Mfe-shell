@@ -1,5 +1,11 @@
 # MFE1 Product Requirements Document (PRD)
 
+- **Status**: `deprecated`
+- **Superseded By**: [`spec/architecture/shared-canvas-protocol.md`](../../spec/architecture/shared-canvas-protocol.md) and [`spec/specs/02-mfe1-canvas-wrappers-and-shell-config-spec.md`](../../spec/specs/02-mfe1-canvas-wrappers-and-shell-config-spec.md)
+
+> [!WARNING]
+> This legacy container-level PRD is preserved for historical auditability only. All active MFE1 Shared Canvas wrapper contracts live in root [`spec/architecture/`](../../spec/architecture/README.md) and [`spec/specs/`](../../spec/specs/README.md).
+
 ## Overview
 MFE1 is an Angular-based Micro Frontend that provides data visualization components. It is integrated into the MFE Shell via Native Federation.
 

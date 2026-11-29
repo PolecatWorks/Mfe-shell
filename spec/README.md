@@ -8,21 +8,26 @@ This directory is the canonical source of truth for **MFE-Shell (`Mfe-shell`)** 
 spec/
 ├── README.md                                       # This file — navigation and documentation index
 ├── ARCHITECTURE.md                                 # System architecture overview with Mermaid diagrams
-├── prds/                                           # Product Requirements Documents (source of truth for product design)
+├── architecture/                                   # Canonical ecosystem contracts & platform/CI standards
+│   ├── README.md                                   # Architecture & canonical contract registry
+│   ├── ci-cd-pipeline-improvements.md              # CI/CD pipeline modernization & quality gates
+│   ├── keycloak-oidc-and-claims-contract.md        # Canonical Keycloak OIDC & IAM claims contract
+│   └── shared-canvas-protocol.md                   # Canonical Shared Canvas Protocol & ecosystem federation
+├── prds/                                           # Product Requirements Documents (product capabilities)
 │   ├── README.md                                   # PRD registry and hierarchy
-│   ├── ci-cd-pipeline-improvements-prd.md          # CI/CD pipeline modernization & quality gates
-│   ├── keycloak-oidc-and-claims-distribution-prd.md # Keycloak OIDC authentication & claims distribution
-│   └── shared-canvas-protocol-and-ecosystem-prd.md # Shared Canvas Protocol & ecosystem federation
-└── specs/                                          # Ordered TDD build specifications derived from PRDs
+│   └── PRD_TEMPLATE.md                             # Canonical PRD authoring template
+└── specs/                                          # Ordered TDD build specifications
     ├── README.md                                   # Build specification index and lifecycle rules
     ├── 01-shared-canvas-service-spec.md            # SharedCanvasService & MfeCanvasController (complete)
-    └── 02-mfe1-canvas-wrappers-and-shell-config-spec.md # MFE1 canvas wrappers & shell-config (complete)
+    ├── 02-mfe1-canvas-wrappers-and-shell-config-spec.md # MFE1 canvas wrappers & shell-config (complete)
+    └── 03-keycloak-oidc-auth-and-claims-spec.md    # Keycloak OIDC auth & claims distribution (complete)
 ```
 
 ## Workflow
 
-1. **Product Requirements (`prds/`)**: Define product capabilities, architectural contracts, and ecosystem integration goals in [spec/prds/README.md](./prds/README.md).
-2. **TDD Build Specifications (`specs/`)**: Derive ordered implementation specifications with clear contracts and test strategies in [spec/specs/README.md](./specs/README.md).
+1. **Product Requirements (`prds/`)**: Define user-facing product capabilities using [spec/prds/PRD_TEMPLATE.md](./prds/PRD_TEMPLATE.md) and index them in [spec/prds/README.md](./prds/README.md).
+2. **Architecture & Contracts (`architecture/`)**: Maintain cross-cutting ecosystem contracts and CI/CD standards in [spec/architecture/README.md](./architecture/README.md).
+3. **TDD Build Specifications (`specs/`)**: Derive ordered implementation specifications with clear contracts and test strategies in [spec/specs/README.md](./specs/README.md).
    - Spec statuses follow the lifecycle: `draft` → `complete` → `deprecated`.
    - Completed specs are preserved as immutable historical records.
 3. **Architecture Overview**: Reference [spec/ARCHITECTURE.md](./ARCHITECTURE.md) for high-level system diagrams, Native Federation topology, Kubernetes `VirtualService` routing, and shared library patterns.
