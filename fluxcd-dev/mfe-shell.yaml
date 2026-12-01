@@ -71,8 +71,7 @@ spec:
             "remotes": {
               "mfe1": "/mfe/mfe1/remoteEntry.json",
               "angry-agent": "/mfe/angry-agent/remoteEntry.json",
-              "aad": "/mfe/aad/remoteEntry.json",
-              "data-engine": "/mfe/data-engine/remoteEntry.json"
+              "aad": "/mfe/aad/remoteEntry.json"
             },
             "mfeRoutes": [
               { "path": "mfe1", "displayName": "MFE 1", "remoteName": "mfe1", "exposedModule": "./routes", "componentName": "remoteRoutes" },
