@@ -95,7 +95,7 @@ spec:
           }
         auth-config.json: |
           {
-            "issuer": "http://keycloak.k8s/auth/realms/dev",
+            "issuer": "http://keycloak.k8s/auth/realms/data-agent",
             "redirectUri": "/index.html",
             "clientId": "polecatworks-portal-ui",
             "responseType": "code",
