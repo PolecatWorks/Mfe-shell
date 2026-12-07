@@ -1,81 +1,53 @@
 {
-    "remotes": {
-        "mfe1": "http://localhost:3000/remoteEntry.json",
-        "angry-agent": "http://localhost:3001/remoteEntry.json",
-        "data-engine": "http://localhost:3003/remoteEntry.json"
+  "remotes": {
+    "mfe1": "http://localhost:3000/remoteEntry.json",
+    "angry-agent": "http://localhost:3001/remoteEntry.json",
+    "aad": "http://localhost:4201/remoteEntry.json",
+    "data-engine": "http://localhost:3003/remoteEntry.json"
+  },
+  "mfeRoutes": [
+    {
+      "path": "mfe1",
+      "displayName": "MFE 1",
+      "remoteName": "mfe1",
+      "exposedModule": "./routes",
+      "componentName": "remoteRoutes"
     },
-    "mfeRoutes": [
-        {
-            "path": "mfe1",
-            "displayName": "MFE 1",
-            "remoteName": "mfe1",
-            "exposedModule": "./routes",
-            "componentName": "remoteRoutes"
-        },
-        {
-            "path": "angry-agent",
-            "displayName": "Angry Agent",
-            "remoteName": "angry-agent",
-            "exposedModule": "./routes",
-            "componentName": "remoteRoutes"
-        },
-        {
-            "path": "data-engine",
-            "displayName": "Data Engine",
-            "remoteName": "data-engine",
-            "exposedModule": "./routes",
-            "componentName": "remoteRoutes"
-        }
-    ],
-    "menu": [
-        {
-            "name": "Home",
-            "route": "/home",
-            "icon": "home"
-        },
-        {
-            "name": "Base",
-            "route": "/home/base",
-            "icon": "dashboard"
-        },
-        {
-            "name": "Profile",
-            "route": "/home/profile",
-            "icon": "person"
-        },
-        {
-            "name": "Settings",
-            "route": "/home/settings",
-            "icon": "settings"
-        },
-        {
-            "name": "MFE 1",
-            "route": "/home/mfe1",
-            "icon": "extension"
-        },
-        {
-            "name": "Angry Agent",
-            "route": "/home/angry-agent",
-            "icon": "smart_toy"
-        },
-        {
-            "name": "Data Engine",
-            "route": "/home/data-engine",
-            "icon": "database"
-        },
-        {
-            "name": "Data Explorer",
-            "route": "/home/data-engine/explore",
-            "icon": "bar_chart"
-        },
-        {
-            "name": "Data Topology",
-            "route": "/home/data-engine/topology",
-            "icon": "hub"
-        }
-    ],
-    "otel": {
-        "collectorUrl": "http://localhost:4318/v1/logs",
-        "logLevel": "error"
+    {
+      "path": "angry-agent",
+      "displayName": "Angry Agent",
+      "remoteName": "angry-agent",
+      "exposedModule": "./routes",
+      "componentName": "remoteRoutes"
+    },
+    {
+      "path": "aad",
+      "displayName": "Agent as Data",
+      "remoteName": "aad",
+      "exposedModule": "./routes",
+      "componentName": "remoteRoutes"
+    },
+    {
+      "path": "data-engine",
+      "displayName": "Data Engine",
+      "remoteName": "data-engine",
+      "exposedModule": "./routes",
+      "componentName": "remoteRoutes"
     }
+  ],
+  "menu": [
+    { "name": "Home", "route": "/home", "icon": "home" },
+    { "name": "AI Chat", "route": "/home/angry-agent/chat", "icon": "smart_toy" },
+    { "name": "Agents Registry", "route": "/home/aad/agents", "icon": "psychology" },
+    { "name": "Skills Registry", "route": "/home/aad/skills", "icon": "extension" },
+    { "name": "Traits & Guardrails", "route": "/home/aad/traits", "icon": "verified" },
+    { "name": "Tools & MCP", "route": "/home/aad/tools", "icon": "dns" },
+    { "name": "Agent Studio", "route": "/home/aad/home", "icon": "auto_awesome" },
+    { "name": "Data Explorer", "route": "/home/data-engine/explore", "icon": "analytics" },
+    { "name": "Data Topology", "route": "/home/data-engine/topology", "icon": "hub" }
+  ],
+  "otel": {
+    "collectorUrl": "http://localhost:4318/v1/logs",
+    "logLevel": "error"
+  }
 }

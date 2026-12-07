@@ -71,7 +71,8 @@ spec:
             "remotes": {
               "mfe1": "/mfe/mfe1/remoteEntry.json",
               "angry-agent": "/mfe/angry-agent/remoteEntry.json",
-              "aad": "/mfe/aad/remoteEntry.json"
+              "aad": "/mfe/aad/remoteEntry.json",
+              "data-engine": "/mfe/data-engine/remoteEntry.json"
             },
             "mfeRoutes": [
               { "path": "mfe1", "displayName": "MFE 1", "remoteName": "mfe1", "exposedModule": "./routes", "componentName": "remoteRoutes" },
@@ -80,15 +81,14 @@ spec:
               { "path": "data-engine", "displayName": "Data Engine", "remoteName": "data-engine", "exposedModule": "./routes", "componentName": "remoteRoutes" }
             ],
             "menu": [
-              { "name": "Home", "route": "/home" },
-              { "name": "Base", "route": "/home/base" },
-              { "name": "Profile", "route": "/home/profile" },
-              { "name": "Settings", "route": "/home/settings" },
-              { "name": "MFE 1", "route": "/home/mfe1" },
-              { "name": "Angry Agent", "route": "/home/angry-agent" },
-              { "name": "Agent as Data", "route": "/home/aad" },
-              { "name": "Data Engine", "route": "/home/data-engine", "icon": "database" },
-              { "name": "Data Explorer", "route": "/home/data-engine/explore", "icon": "bar_chart" },
+              { "name": "Home", "route": "/home", "icon": "home" },
+              { "name": "AI Chat", "route": "/home/angry-agent/chat", "icon": "smart_toy" },
+              { "name": "Agents Registry", "route": "/home/aad/agents", "icon": "psychology" },
+              { "name": "Skills Registry", "route": "/home/aad/skills", "icon": "extension" },
+              { "name": "Traits & Guardrails", "route": "/home/aad/traits", "icon": "verified" },
+              { "name": "Tools & MCP", "route": "/home/aad/tools", "icon": "dns" },
+              { "name": "Agent Studio", "route": "/home/aad/home", "icon": "auto_awesome" },
+              { "name": "Data Explorer", "route": "/home/data-engine/explore", "icon": "analytics" },
               { "name": "Data Topology", "route": "/home/data-engine/topology", "icon": "hub" }
             ]
           }
