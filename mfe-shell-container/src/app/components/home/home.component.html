@@ -2,21 +2,21 @@
   <!-- Navigation Rail -->
   <aside class="nav-rail">
     <div class="rail-header">
-      <div class="app-logo">
+      <a class="app-logo" routerLink="/home" matTooltip="PolecatWorks Home" matTooltipPosition="right">
         <mat-icon>polymer</mat-icon>
-      </div>
+      </a>
     </div>
 
     <div class="rail-content">
-      <nav class="nav-links">
-        <a *ngFor="let item of menuItems" 
-           [routerLink]="item.route" 
+      <nav class="nav-links" aria-label="Primary portal navigation">
+        <a *ngFor="let item of menuItems"
+           [routerLink]="item.route"
            routerLinkActive="active"
-           [routerLinkActiveOptions]="{exact: item.route === '/home'}"
-           class="nav-item" 
-           [matTooltip]="item.name" 
+           [routerLinkActiveOptions]="{ exact: isNavRouteExact(item.route) }"
+           class="nav-item"
+           [matTooltip]="item.name"
            matTooltipPosition="right">
-          <mat-icon>{{ item.icon || 'radio_button_unchecked' }}</mat-icon>
+          <mat-icon>{{ item.icon || 'apps' }}</mat-icon>
           <span class="nav-label">{{ item.name }}</span>
         </a>
       </nav>
@@ -24,17 +24,14 @@
 
     <div class="rail-footer">
       <div class="divider"></div>
-      <a mat-icon-button routerLink="/home" matTooltip="Home" matTooltipPosition="right">
-        <mat-icon>home</mat-icon>
+      <a mat-icon-button routerLink="/home/profile" routerLinkActive="active-footer" matTooltip="Profile" matTooltipPosition="right">
+        <mat-icon>person</mat-icon>
       </a>
-      <button mat-icon-button matTooltip="Reset Shell" matTooltipPosition="right" (click)="reload()">
+      <a mat-icon-button routerLink="/home/settings" routerLinkActive="active-footer" matTooltip="Settings" matTooltipPosition="right">
+        <mat-icon>settings</mat-icon>
+      </a>
+      <button mat-icon-button matTooltip="Reload Portal" matTooltipPosition="right" (click)="reload()">
         <mat-icon>refresh</mat-icon>
-      </button>
-      <button mat-icon-button matTooltip="Favorites" matTooltipPosition="right">
-        <mat-icon>favorite_border</mat-icon>
-      </button>
-      <button mat-icon-button matTooltip="Share" matTooltipPosition="right">
-        <mat-icon>share</mat-icon>
       </button>
     </div>
   </aside>
@@ -47,21 +44,29 @@
 
         @if (!outlet.isActivated) {
         <div class="dashboard-container">
-          <div class="square-card card-1" [routerLink]="['/home/data-engine/topology']" matTooltip="Semantic & Structural Data Topology">
-            <mat-icon>hub</mat-icon>
-            <span class="title">Data Topology</span>
-          </div>
-          <div class="square-card card-2" [routerLink]="['/home/data-engine/explore']" matTooltip="Data Visual Explorer">
-            <mat-icon>analytics</mat-icon>
-            <span class="title">Data Explorer</span>
-          </div>
-          <div class="square-card card-3" [routerLink]="['/home/settings']" matTooltip="Settings">
-            <mat-icon>settings</mat-icon>
-            <span class="title">Settings</span>
-          </div>
-          <div class="square-card card-4" [routerLink]="['/home/angry-agent/chat']" matTooltip="AI Chat">
-            <mat-icon>smart_toy</mat-icon>
-            <span class="title">AI Chat</span>
+          <div class="launchpad-inner">
+            <header class="launchpad-header">
+              <span class="launchpad-eyebrow">PolecatWorks Platform</span>
+              <h1 class="launchpad-title">Workspace Launchpad</h1>
+              <p class="launchpad-subtitle">
+                Jump directly into AI Chat, Agent-as-Data editors (Agents, Skills, Traits, Tools), or Data Engine analytics.
+              </p>
+            </header>
+
+            <div class="launchpad-grid">
+              @for (card of launchpadCards; track card.route) {
+              <a class="launchpad-card" [ngClass]="card.accentClass" [routerLink]="card.route">
+                <div class="card-icon-wrap">
+                  <mat-icon>{{ card.icon }}</mat-icon>
+                </div>
+                <div class="card-copy">
+                  <span class="card-title">{{ card.title }}</span>
+                  <span class="card-subtitle">{{ card.subtitle }}</span>
+                </div>
+                <mat-icon class="card-arrow">arrow_forward</mat-icon>
+              </a>
+              }
+            </div>
           </div>
         </div>
         }

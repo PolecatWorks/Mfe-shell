@@ -8,6 +8,12 @@ This directory contains the Product Requirements Documents (PRDs) defining the M
 
 `Mfe-shell`'s cross-cutting platform protocols, OIDC/IAM contract, and CI/CD standards have been reclassified into [`spec/architecture/`](../architecture/README.md). New user-facing portal product capabilities belong here using [`PRD_TEMPLATE.md`](./PRD_TEMPLATE.md).
 
+## Product PRDs
+
+| Document | Description |
+| :--- | :--- |
+| [portal-shell-navigation-and-styling-prd.md](./portal-shell-navigation-and-styling-prd.md) | **Portal Shell Navigation, Studio Launchpad & Federated Visual Cohesion PRD**: Direct portal navigation and launchpad access to Agent-as-Data editors (Agents, Skills, Traits, Tools), AI Chat, and Data Engine, plus a cohesive, non-destructive styling foundation for embedded micro-frontends. |
+
 ## Architecture & Canonical Ecosystem Contracts
 - [Architecture, Contracts & Platform Standards (`spec/architecture/README.md`)](../architecture/README.md)
   - [Keycloak OIDC & Claims Distribution Contract](../architecture/keycloak-oidc-and-claims-contract.md) *(canonical ecosystem owner)*
