@@ -1,26 +1,35 @@
 <div class="shell-layout">
   <aside class="nav-rail">
-    <a class="app-logo" routerLink="/home" matTooltip="Home" matTooltipPosition="right">
-      <mat-icon>polymer</mat-icon>
-    </a>
-
-    <nav class="nav-links">
-      @for (item of menuItems; track item.route) {
-      <a
-         [routerLink]="item.route"
-         routerLinkActive="active"
-         [routerLinkActiveOptions]="{exact: item.route === '/home'}"
-         class="nav-item"
-         [matTooltip]="item.name"
-         matTooltipPosition="right">
-        <mat-icon>{{ item.icon || 'radio_button_unchecked' }}</mat-icon>
-        <span class="nav-label">{{ item.name }}</span>
+    <div class="rail-header">
+      <a class="app-logo" routerLink="/home" matTooltip="PolecatWorks Home" matTooltipPosition="right">
+        <mat-icon>polymer</mat-icon>
       </a>
-      }
-    </nav>
+    </div>
+
+    <div class="rail-content">
+      <nav class="nav-links" aria-label="Primary portal navigation">
+        <a *ngFor="let item of menuItems"
+           [routerLink]="item.route"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: isNavRouteExact(item.route) }"
+           class="nav-item"
+           [matTooltip]="item.name"
+           matTooltipPosition="right">
+          <mat-icon>{{ item.icon || 'apps' }}</mat-icon>
+          <span class="nav-label">{{ item.name }}</span>
+        </a>
+      </nav>
+    </div>
 
     <div class="rail-footer">
-      <button mat-icon-button matTooltip="Reset Shell" matTooltipPosition="right" (click)="reload()">
+      <div class="divider"></div>
+      <a mat-icon-button routerLink="/home/profile" routerLinkActive="active-footer" matTooltip="Profile" matTooltipPosition="right">
+        <mat-icon>person</mat-icon>
+      </a>
+      <a mat-icon-button routerLink="/home/settings" routerLinkActive="active-footer" matTooltip="Settings" matTooltipPosition="right">
+        <mat-icon>settings</mat-icon>
+      </a>
+      <button mat-icon-button matTooltip="Reload Portal" matTooltipPosition="right" (click)="reload()">
         <mat-icon>refresh</mat-icon>
       </button>
     </div>
@@ -33,12 +42,30 @@
 
         @if (!outlet.isActivated) {
         <div class="dashboard-container">
-          @for (item of dashboardItems; track item.route) {
-          <div class="square-card" [routerLink]="item.route" [matTooltip]="item.name">
-            <mat-icon>{{ item.icon || 'radio_button_unchecked' }}</mat-icon>
-            <span class="title">{{ item.name }}</span>
+          <div class="launchpad-inner">
+            <header class="launchpad-header">
+              <span class="launchpad-eyebrow">PolecatWorks Platform</span>
+              <h1 class="launchpad-title">Workspace Launchpad</h1>
+              <p class="launchpad-subtitle">
+                Jump directly into AI Chat, Agent-as-Data editors (Agents, Skills, Traits, Tools), or Data Engine analytics.
+              </p>
+            </header>
+
+            <div class="launchpad-grid">
+              @for (card of launchpadCards; track card.route) {
+              <a class="launchpad-card" [ngClass]="card.accentClass" [routerLink]="card.route">
+                <div class="card-icon-wrap">
+                  <mat-icon>{{ card.icon }}</mat-icon>
+                </div>
+                <div class="card-copy">
+                  <span class="card-title">{{ card.title }}</span>
+                  <span class="card-subtitle">{{ card.subtitle }}</span>
+                </div>
+                <mat-icon class="card-arrow">arrow_forward</mat-icon>
+              </a>
+              }
+            </div>
           </div>
-          }
         </div>
         }
       </div>

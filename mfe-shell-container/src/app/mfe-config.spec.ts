@@ -1,3 +1,5 @@
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { parseShellConfig, parseOidcClaims } from './mfe-config';
 import { validateAuthConfig } from './auth.config';
@@ -212,4 +214,64 @@ describe('parseOidcClaims', () => {
     });
   });
 });
+
+describe('published shell-config.json integrity (Spec 04)', () => {
+  const localConfigPath = path.resolve(
+    __dirname,
+    '../../public/assets/contents/shell-config.json'
+  );
+  const fluxManifestPath = path.resolve(__dirname, '../../../fluxcd-dev/mfe-shell.yaml');
+
+  it('registers aad and data-engine remotes and routes in local shell-config.json with 100% explicit icons', () => {
+    const raw = JSON.parse(fs.readFileSync(localConfigPath, 'utf-8'));
+    const config = parseShellConfig(raw);
+
+    expect(config.remotes['aad']).toBeTruthy();
+    expect(config.remotes['data-engine']).toBeTruthy();
+    expect(config.remotes['angry-agent']).toBeTruthy();
+
+    const routePaths = config.mfeRoutes.map((r) => r.path);
+    expect(routePaths).toContain('aad');
+    expect(routePaths).toContain('data-engine');
+    expect(routePaths).toContain('angry-agent');
+
+    expect(config.menu.length).toBeGreaterThan(0);
+    for (const item of config.menu) {
+      expect(item.icon, `Menu item "${item.name}" is missing an explicit icon`).toBeTruthy();
+    }
+
+    const menuRoutes = config.menu.map((m) => m.route);
+    expect(menuRoutes).toContain('/home/aad/agents');
+    expect(menuRoutes).toContain('/home/aad/skills');
+    expect(menuRoutes).toContain('/home/aad/traits');
+    expect(menuRoutes).toContain('/home/aad/tools');
+  });
+
+  it('registers aad and data-engine remotes and 100% explicit icons in fluxcd-dev/mfe-shell.yaml', () => {
+    const yamlContent = fs.readFileSync(fluxManifestPath, 'utf-8');
+    const match = yamlContent.match(/shell-config\.json:\s*\|\n([\s\S]*?)\n\s+auth-config\.json:/);
+    expect(match, 'shell-config.json block must exist in fluxcd-dev/mfe-shell.yaml').toBeTruthy();
+
+    const jsonText = match![1]
+      .split('\n')
+      .map((line) => line.replace(/^\s{10}/, ''))
+      .join('\n');
+    const config = parseShellConfig(JSON.parse(jsonText));
+
+    expect(config.remotes['aad']).toBe('/mfe/aad/remoteEntry.json');
+    expect(config.remotes['data-engine']).toBe('/mfe/data-engine/remoteEntry.json');
+    expect(config.remotes['angry-agent']).toBe('/mfe/angry-agent/remoteEntry.json');
+
+    for (const item of config.menu) {
+      expect(item.icon, `FluxCD menu item "${item.name}" is missing an explicit icon`).toBeTruthy();
+    }
+
+    const menuRoutes = config.menu.map((m) => m.route);
+    expect(menuRoutes).toContain('/home/aad/agents');
+    expect(menuRoutes).toContain('/home/aad/skills');
+    expect(menuRoutes).toContain('/home/aad/traits');
+    expect(menuRoutes).toContain('/home/aad/tools');
+  });
+});
+
 
