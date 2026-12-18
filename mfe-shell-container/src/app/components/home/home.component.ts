@@ -1,6 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
-import { AsyncPipe, CommonModule } from '@angular/common';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
@@ -18,7 +17,7 @@ import { fadeAnimation } from '../../route-animations';
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   standalone: true,
-  imports: [MatSidenavModule, MatListModule, MatButtonModule, MatMenuModule, MatIconModule, MatTooltipModule, RouterOutlet, RouterLink, RouterLinkActive, CommonModule],
+  imports: [MatSidenavModule, MatListModule, MatButtonModule, MatMenuModule, MatIconModule, MatTooltipModule, RouterOutlet, RouterLink, RouterLinkActive],
   animations: [fadeAnimation]
 })
 export class HomeComponent implements OnInit {
@@ -31,11 +30,13 @@ export class HomeComponent implements OnInit {
   );
 
   menuItems: MenuConfig[] = [];
+  dashboardItems: MenuConfig[] = [];
   animationState = 'default';
 
   ngOnInit() {
     if (this.config && this.config.menu) {
       this.menuItems = this.config.menu;
+      this.dashboardItems = this.config.menu.filter(item => item.route !== '/home');
     }
   }
 

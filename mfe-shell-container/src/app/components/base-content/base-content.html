@@ -1,10 +1,11 @@
-<h2>Home Page</h2>
+<div class="page">
+<h2>Home</h2>
 
 <p>
   {{context.getContext()?.username}}
 </p>
 
-<div style="margin-top: 20px;">
+<div class="section">
   <ng-container
     *ngComponentOutlet="textShowComponent; inputs: { content: 'This text is BEFORE any other elaborate component.' }"></ng-container>
 </div>
@@ -12,28 +13,29 @@
 <ng-container *ngComponentOutlet="viewerComponent"></ng-container>
 <ng-container *ngComponentOutlet="jsonShowComponent; inputs: { content: sampleJsonData }"></ng-container>
 
-<div style="margin-top: 20px;">
+<div class="section">
   <ng-container
     *ngComponentOutlet="textShowComponent; inputs: { content: 'This text is BETWEEN the JSON and Markdown components.' }"></ng-container>
 </div>
 
-<div style="margin-top: 20px;">
+<div class="section">
   <ng-container *ngComponentOutlet="mermaidShowComponent; inputs: { content: sampleMermaidContent }"></ng-container>
 </div>
 
-<div style="margin-top: 20px;">
+<div class="section">
   <ng-container *ngComponentOutlet="markdownShowComponent; inputs: { content: sampleMarkdownContent }"></ng-container>
 </div>
 
-<div style="margin-top: 20px;">
+<div class="section">
   <ng-container
     *ngComponentOutlet="textShowComponent; inputs: { content: 'This text is AFTER all other elaborate components.' }"></ng-container>
 </div>
 
-<div style="margin-top: 20px;">
+<div class="section">
   <ng-container *ngComponentOutlet="sampleFormComponent"></ng-container>
 </div>
 
-<div style="margin-top: 20px;">
+<div class="section">
   <ng-container *ngComponentOutlet="pieChartShowComponent; inputs: { title: 'Sample Pie Chart', content: samplePieChartData }"></ng-container>
+</div>
 </div>

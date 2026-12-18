@@ -1,45 +1,31 @@
 <div class="shell-layout">
-  <!-- Navigation Rail -->
   <aside class="nav-rail">
-    <div class="rail-header">
-      <div class="app-logo">
-        <mat-icon>polymer</mat-icon>
-      </div>
-    </div>
+    <a class="app-logo" routerLink="/home" matTooltip="Home" matTooltipPosition="right">
+      <mat-icon>polymer</mat-icon>
+    </a>
 
-    <div class="rail-content">
-      <nav class="nav-links">
-        <a *ngFor="let item of menuItems" 
-           [routerLink]="item.route" 
-           routerLinkActive="active"
-           [routerLinkActiveOptions]="{exact: item.route === '/home'}"
-           class="nav-item" 
-           [matTooltip]="item.name" 
-           matTooltipPosition="right">
-          <mat-icon>{{ item.icon || 'radio_button_unchecked' }}</mat-icon>
-          <span class="nav-label">{{ item.name }}</span>
-        </a>
-      </nav>
-    </div>
+    <nav class="nav-links">
+      @for (item of menuItems; track item.route) {
+      <a
+         [routerLink]="item.route"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{exact: item.route === '/home'}"
+         class="nav-item"
+         [matTooltip]="item.name"
+         matTooltipPosition="right">
+        <mat-icon>{{ item.icon || 'radio_button_unchecked' }}</mat-icon>
+        <span class="nav-label">{{ item.name }}</span>
+      </a>
+      }
+    </nav>
 
     <div class="rail-footer">
-      <div class="divider"></div>
-      <a mat-icon-button routerLink="/home" matTooltip="Home" matTooltipPosition="right">
-        <mat-icon>home</mat-icon>
-      </a>
       <button mat-icon-button matTooltip="Reset Shell" matTooltipPosition="right" (click)="reload()">
         <mat-icon>refresh</mat-icon>
-      </button>
-      <button mat-icon-button matTooltip="Favorites" matTooltipPosition="right">
-        <mat-icon>favorite_border</mat-icon>
-      </button>
-      <button mat-icon-button matTooltip="Share" matTooltipPosition="right">
-        <mat-icon>share</mat-icon>
       </button>
     </div>
   </aside>
 
-  <!-- Main Viewport Area -->
   <section class="main-viewport">
     <main class="content-wrapper" [@routeAnimations]="animationState">
       <div class="content">
@@ -47,22 +33,12 @@
 
         @if (!outlet.isActivated) {
         <div class="dashboard-container">
-          <div class="square-card card-1" [routerLink]="['/home/data-engine/topology']" matTooltip="Semantic & Structural Data Topology">
-            <mat-icon>hub</mat-icon>
-            <span class="title">Data Topology</span>
+          @for (item of dashboardItems; track item.route) {
+          <div class="square-card" [routerLink]="item.route" [matTooltip]="item.name">
+            <mat-icon>{{ item.icon || 'radio_button_unchecked' }}</mat-icon>
+            <span class="title">{{ item.name }}</span>
           </div>
-          <div class="square-card card-2" [routerLink]="['/home/data-engine/explore']" matTooltip="Data Visual Explorer">
-            <mat-icon>analytics</mat-icon>
-            <span class="title">Data Explorer</span>
-          </div>
-          <div class="square-card card-3" [routerLink]="['/home/settings']" matTooltip="Settings">
-            <mat-icon>settings</mat-icon>
-            <span class="title">Settings</span>
-          </div>
-          <div class="square-card card-4" [routerLink]="['/home/angry-agent/chat']" matTooltip="AI Chat">
-            <mat-icon>smart_toy</mat-icon>
-            <span class="title">AI Chat</span>
-          </div>
+          }
         </div>
         }
       </div>
