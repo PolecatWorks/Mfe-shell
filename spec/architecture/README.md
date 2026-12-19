@@ -17,3 +17,4 @@ Other PolecatWorks repositories (`Angry-agent`, `data-engine`, `Graphrag`, `agen
 | :--- | :--- |
 | [ci-cd-pipeline-improvements.md](./ci-cd-pipeline-improvements.md) | Multi-arch Docker Build Once Promote Everywhere (`check-image`), content-hash caching, smoke testing, and CI quality gates. |
 | [ARCHITECTURE.md](../ARCHITECTURE.md) | High-level portal architecture overview. |
+| [shell-ui-theme.md](./shell-ui-theme.md) | Single dark Material theme, shared CSS variable tokens, and simplified shell layout. |
