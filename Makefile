@@ -2,8 +2,8 @@
 
 BASE_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
-mfe-shell_PORT := 4200
-mfe1_PORT := 3000
+mfe-shell_PORT ?= 4200
+mfe1_PORT ?= 3000
 
 mfe-shell_DOCKER_BUILD_OPTS := --secret id=NODE_AUTH_TOKEN,env=NODE_AUTH_TOKEN
 mfe1_DOCKER_BUILD_OPTS := --secret id=NODE_AUTH_TOKEN,env=NODE_AUTH_TOKEN
@@ -54,7 +54,7 @@ mfe-shell-test: mfe-shared-build
 test: mfe-shell-test
 
 mfe-shell-dev: mfe-shell-container/node_modules/.bin/ng
-	cd mfe-shell-container && npm run start
+	cd mfe-shell-container && npx ng serve --port $(mfe-shell_PORT)
 
 mfe-shell-docker:
 	cd mfe-shell-container && docker build ${mfe-shell_DOCKER_BUILD_OPTS} -t mfe-shell-container .
@@ -67,7 +67,7 @@ mfe1-container/node_modules/.bin/ng: mfe1-container/package.json
 	cd $(BASE_DIR)/mfe1-container && npm install
 
 mfe1-dev: mfe1-container/node_modules/.bin/ng
-	cd mfe1-container && ng serve --port ${mfe1_PORT}
+	cd mfe1-container && npx ng serve --port $(mfe1_PORT)
 
 mfe1-docker:
 	cd mfe1-container && docker build ${mfe1_DOCKER_BUILD_OPTS} -t mfe1-container .

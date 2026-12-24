@@ -2,7 +2,8 @@
     "remotes": {
         "mfe1": "http://localhost:3000/remoteEntry.json",
         "angry-agent": "http://localhost:3001/remoteEntry.json",
-        "data-engine": "http://localhost:3003/remoteEntry.json"
+        "data-engine": "http://localhost:3003/remoteEntry.json",
+        "aad": "http://localhost:3004/remoteEntry.json"
     },
     "mfeRoutes": [
         {
@@ -23,6 +24,13 @@
             "path": "data-engine",
             "displayName": "Data Engine",
             "remoteName": "data-engine",
+            "exposedModule": "./routes",
+            "componentName": "remoteRoutes"
+        },
+        {
+            "path": "aad",
+            "displayName": "Agent as Data",
+            "remoteName": "aad",
             "exposedModule": "./routes",
             "componentName": "remoteRoutes"
         }
@@ -57,6 +65,11 @@
             "name": "Angry Agent",
             "route": "/home/angry-agent",
             "icon": "smart_toy"
+        },
+        {
+            "name": "Agent as Data",
+            "route": "/home/aad",
+            "icon": "psychology"
         },
         {
             "name": "Data Engine",
