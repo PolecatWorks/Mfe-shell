@@ -111,7 +111,7 @@ spec:
     - "https://ai.dev.polecatworks.com/*"
     - "http://localhost:4200/*"
     - "http://localhost:8080/*"
-    - "https://dataagent.k8s/*"
-    - "http://dataagent.k8s/*"
+    - "https://dataagent.app.k8s/*"
+    - "http://dataagent.app.k8s/*"
   webOrigins:
     - "+"
