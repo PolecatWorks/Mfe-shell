@@ -1,5 +1,5 @@
 {
-  "issuer": "http://keycloak.k8s/auth/realms/dev",
+  "issuer": "http://keycloak.app.k8s/auth/realms/dev",
   "redirectUri": "/index.html",
   "clientId": "polecatworks-portal-ui",
   "responseType": "code",
